@@ -157,12 +157,12 @@ getWGSR <- function(sex,
   if(index %in% c("wfh", "wfl")) {
     secondPart <- round(secondPart, 1)
   }
-  ## Round ages to the nearest day
+  ## Round ages to the nearest day (half up)
   if(index %in% c("hca", "hfa", "lfa", "mfa", "ssa", "tsa", "wfa")) {
-    secondPart <- round(secondPart, digits = 0)
+    secondPart <- floor(secondPart + 0.5)
   }
   if(index == "bfa") {
-    thirdPart <- round(thirdPart, 0)
+    thirdPart <- floor(thirdPart + 0.5)
   }
   ## Rules for length-for-age and height-for-age indices
   if(standing == 1 & (index == "lfa" | index == "hfa") & secondPart < 731) {
